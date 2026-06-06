@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      width: 280px;
+      padding: 18px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .map-icon { font-size: 26px; }
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a0aec0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Tab switcher */
+    .tabs {
+      display: flex;
+      background: #16213e;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 14px;
+      border: 1px solid #2d3748;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      color: #718096;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #2d3748;
+      color: #fff;
+    }
+
+    /* Timer view */
+    .timer-card {
+      background: #16213e;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 12px;
+      border: 1px solid #2d3748;
+    }
+
+    .timer-label {
+      font-size: 11px;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .timer-value {
+      font-size: 40px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+    }
+
+    .timer-value.active { color: #68d391; }
+    .timer-value.inactive { color: #fff; }
+
+    .session-card {
+      background: #16213e;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border: 1px solid #2d3748;
+    }
+
+    .session-label { font-size: 12px; color: #718096; }
+    .session-value { font-size: 13px; font-weight: 600; color: #a0aec0; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #718096;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #e53e3e;
+    }
+
+    .status-dot.active {
+      background: #48bb78;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* History view */
+    .history-view { display: none; }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #16213e;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      border: 1px solid #2d3748;
+    }
+
+    .history-row.today {
+      border-color: #4a5568;
+    }
+
+    .history-day {
+      font-size: 13px;
+      color: #a0aec0;
+      width: 36px;
+    }
+
+    .history-day.today-label { color: #68d391; font-weight: 700; }
+
+    .history-bar-wrap {
+      flex: 1;
+      margin: 0 10px;
+      height: 6px;
+      background: #2d3748;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .history-bar {
+      height: 100%;
+      background: #db3236;
+      border-radius: 3px;
+      transition: width 0.4s;
+    }
+
+    .history-time {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #718096;
+      width: 48px;
+      text-align: right;
+    }
+
+    .history-total {
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      color: #4a5568;
+    }
+
+    /* Reset button */
+    .reset-btn {
+      width: 100%;
+      background: #2d3748;
+      border: none;
+      color: #a0aec0;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .reset-btn:hover { background: #e53e3e; color: #fff; }
+
+    .view { display: block; }
+    .view.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="map-icon">🗺️</span>
+    <div class="title">Maps Timer</div>
+  </div>
+
+  <!-- Tab switcher -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabTimer">⏱ Timer</button>
+    <button class="tab-btn" id="tabHistory">📅 Verlauf</button>
+  </div>
+
+  <!-- Timer View -->
+  <div class="view" id="viewTimer">
+    <div class="timer-card">
+      <div class="timer-label">Gesamt auf Google Maps</div>
+      <div class="timer-value inactive" id="totalTime">00:00:00</div>
+    </div>
+
+    <div class="session-card">
+      <span class="session-label">Aktuelle Session</span>
+      <span class="session-value" id="sessionTime">—</span>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Nicht auf Maps</span>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">Alles zurücksetzen</button>
+  </div>
+
+  <!-- History View -->
+  <div class="view hidden" id="viewHistory">
+    <div id="historyList"></div>
+    <div class="history-total" id="historyTotal"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

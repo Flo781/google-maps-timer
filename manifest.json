@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Google Maps Timer",
+  "version": "1.0",
+  "description": "Zeigt dir wie lange du auf Google Maps bist",
+  "permissions": ["tabs", "storage", "alarms", "windows"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://maps.google.com/*", "*://www.google.com/maps*"],
+      "js": ["content.js"]
+    }
+  ]
+}
