@@ -1,27 +1,30 @@
-# 🗺️ Google Maps Timer
+# Google Maps Timer
 
-A Chrome Extension that tracks how much time you spend on Google Maps.
+Chrome-Erweiterung, die misst, wie viel Zeit du auf Google Maps verbringst.
 
-## Features
+![Links die Gesamtzeit, rechts der Verlauf der letzten sieben Tage (Beispieldaten)](screenshot.jpg)
 
-- ⏱ Tracks your **total time** ever spent on Google Maps
-- 📅 **7-day history** with a bar chart
-- ⏸ Only counts when the Maps tab is **active and in focus**
-- 🔄 Shows current session duration separately
-- 🔁 Manual reset button
+## Funktionen
 
-## Installation (Manual)
+- Gesamtzeit und Dauer der aktuellen Sitzung
+- Verlauf der letzten sieben Tage als Balkendiagramm
+- Zählt nur, wenn der Maps-Tab im aktiven Fenster vorn ist
+- Alle Zeiten bleiben lokal im Browser, es wird nichts verschickt
+- Zurücksetzen mit einem Klick
 
-1. Download or clone this repository
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable **Developer Mode** (top right)
-4. Click **"Load unpacked"**
-5. Select the `maps-timer-extension` folder
+## Installation
 
-## Screenshots
+1. Oben auf **Code → Download ZIP** klicken und die Datei entpacken.
+2. In Chrome `chrome://extensions` öffnen.
+3. Oben rechts den **Entwicklermodus** einschalten.
+4. **Entpackte Erweiterung laden** wählen und den entpackten Ordner auswählen.
 
-![Popup Screenshot](screenshot.png)
+## Technik
 
-## License
+JavaScript ohne Abhängigkeiten, Manifest V3. `background.js` misst die Zeit, `popup.html` und `popup.js` zeigen sie an.
 
-MIT
+## Lizenz
+
+[MIT](LICENSE)
+
+Kein offizielles Produkt von Google.
